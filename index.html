@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Никита Кот | Портфолио Будущего Геймдевелопера</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #f0f0f0;
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.7);
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 5px solid #00eeff;
+            box-shadow: 0 5px 15px rgba(0, 238, 255, 0.3);
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            color: #00eeff;
+            text-shadow: 0 0 10px #00eeff;
+        }
+
+        .tagline {
+            font-size: 1.5em;
+            color: #ff6b9d;
+            margin-bottom: 20px;
+        }
+
+        .info-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .info-item {
+            background: rgba(255, 107, 157, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid #ff6b9d;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: rgba(20, 20, 40, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            color: #00eeff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2 i {
+            color: #ff6b9d;
+        }
+
+        .quality {
+            background: rgba(0, 238, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px dashed #00eeff;
+            font-size: 1.1em;
+            margin: 15px 0;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .skill-category {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .skill-category h3 {
+            color: #ff6b9d;
+            margin-bottom: 10px;
+        }
+
+        .game-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .game-list li {
+            padding: 8px;
+            margin-bottom: 8px;
+            background: rgba(0, 238, 255, 0.1);
+            border-radius: 8px;
+            border-left: 4px solid #00eeff;
+        }
+
+        .project {
+            background: rgba(255, 107, 157, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .project h3 {
+            color: #ffd166;
+        }
+
+        .team {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .team-member {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            width: 150px;
+        }
+
+        .team-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .pebble {
+            color: #ffd166;
+        }
+
+        .cat {
+            color: #ff6b9d;
+        }
+
+        .goals {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .goal-card {
+            flex: 1;
+            min-width: 250px;
+            background: rgba(255, 209, 102, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border-top: 5px solid #ffd166;
+        }
+
+        .contact-box {
+            text-align: center;
+            padding: 25px;
+            background: rgba(0, 238, 255, 0.1);
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 2px solid #00eeff;
+        }
+
+        .cta {
+            background: linear-gradient(to right, #ff6b9d, #ffd166);
+            color: black;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #ffd166;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #aaa;
+            border-top: 1px solid #333;
+        }
+
+        .game-icon {
+            font-size: 1.5em;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2em;
+            }
+            .tagline {
+                font-size: 1.2em;
+            }
+            .info-bar {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-gamepad"></i> Никита Кот</h1>
+        <div class="tagline">Будущий геймдизайнер | Ученик "Кибер-Ан" | Эксперт по виртуальным мирам</div>
+        <div class="info-bar">
+            <div class="info-item"><i class="fas fa-birthday-cake"></i> 12 лет</div>
+            <div class="info-item"><i class="fas fa-map-marker-alt"></i> Каменск-Уральский</div>
+            <div class="info-item"><i class="fas fa-graduation-cap"></i> Школа "Кибер-Ан"</div>
+            <div class="info-item"><i class="fas fa-heart"></i> Brawl Stars, Roblox, Мир Dandy</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section style="border-left-color: #00eeff;">
+            <h2><i class="fas fa-user"></i> Кто я?</h2>
+            <p>Привет! Меня зовут <strong>Некит Кот</strong>. Я учусь создавать игры и программы в школе программирования <strong>"Кибер-Ан"</strong>. Моя главная суперсила — превращать идеи из моих любимых игр в знания о том, как эти игры устроены. Я верю, что лучшие игры рождаются у тех, кто сам любит играть!</p>
+            <div class="quality">
+                <strong>Моё главное качество:</strong> НЕЗАВИСИМЫЙ. Я умею сам находить решения и идти к своей цели, даже если путь сложный.
+            </div>
+        </section>
+
+        <section style="border-left-color: #ff6b9d;">
+            <h2><i class="fas fa-code"></i> Мои навыки и экспертиза</h2>
+            <p>Я активно развиваюсь в нескольких направлениях:</p>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3><i class="fas fa-brain"></i> Навыки, которые я прокачиваю</h3>
+                    <ul class="game-list">
+                        <li><i class="fas fa-laptop-code"></i> Программирование в "Кибер-Ан"</li>
+                        <li><i class="fas fa-chess-board"></i> Геймдизайн и механики</li>
+                        <li><i class="fas fa-search"></i> Анализ игровых процессов</li>
+                        <li><i class="fas fa-lightbulb"></i> Креативное мышление</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-gamepad"></i> Моя игровая вселенная</h3>
+                    <ul class="game-list">
+                        <li><i class="fab fa-roblox game-icon" style="color: #ff6b9d;"></i> <strong>Roblox:</strong> "Сбросить людей и вещи" (физика и хаос!)</li>
+                        <li><i class="fas fa-fire game-icon" style="color: #ffd166;"></i> <strong>Brawl Stars:</strong> Тактика и командные бои</li>
+                        <li><i class="fas fa-ghost game-icon" style="color: #00eeff;"></i> <strong>Мир Dandy:</strong> Классика, которую я ОЧЕНЬ люблю!</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section style="border-left-color: #ffd166;">
+            <h2><i class="fas fa-project-diagram"></i> Мой главный проект</h2>
+            <div class="project">
+                <h3><i class="fas fa-road"></i> "Путь разработчика"</h3>
+                <p><strong>Моя роль:</strong> Упорный ученик и исследователь</p>
+                <p><strong>Задача:</strong> Разобраться, как устроены цифровые миры изнутри и перейти от игрока к создателю.</p>
+                <p><strong>Действия:</strong> Регулярно учусь в "Кибер-Ан", экспериментирую, применяю знания в своих игровых мирах.</p>
+                <p><strong>Результат:</strong> Я уже на правильном пути! Каждый новый урок — это новый инструмент для будущей игры моей мечты.</p>
+            </div>
+        </section>
+
+        <section style="border-left-color: #ff6b9d;">
+            <h2><i class="fas fa-paw"></i> Моя команда поддержки</h2>
+            <p>Даже у самых независимых героев есть верные спутники!</p>
+            <div class="team">
+                <div class="team-member">
+                    <div class="team-icon pebble"><i class="fas fa-gem"></i></div>
+                    <h3>Пэббл</h3>
+                    <p>Талисман и вдохновитель. Приносит удачу!</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-icon cat"><i class="fas fa-cat"></i></div>
+                    <h3>Котик</h3>
+                    <p>Главный по отдыху и релаксу после мозгового штурма.</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="border-left-color: #00eeff;">
+            <h2><i class="fas fa-bullseye"></i> Цели и мечты</h2>
+            <div class="goals">
+                <div class="goal-card">
+                    <h3><i class="fas fa-flag-checkered"></i> Ближайшая цель</h3>
+                    <p>Создать свою первую игру или мод для Roblox, используя знания из школы. Хочу смешать веселую физику и интересные задания!</p>
+                </div>
+                <div class="goal-card">
+                    <h3><i class="fas fa-rocket"></i> Мечта</h3>
+                    <p>Стать профессиональным геймдизайнером и сделать игру, в которую будут играть миллионы! С крутой физикой, как в "Сбросить людей", и увлекательной механикой, как в Brawl Stars.</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="border-left-color: #ffd166;">
+            <h2><i class="fas fa-envelope"></i> Контакты для будущих коллабораций</h2>
+            <div class="contact-box">
+                <p><i class="fas fa-map-pin"></i> <strong>Локация:</strong> Каменск-Уральский, школа "Кибер-Ан"</p>
+                <p><i class="fas fa-user-clock"></i> <strong>Статус:</strong> В активном поиске знаний, идей и единомышленников!</p>
+                <p style="margin-top: 20px; font-size: 1.2em;">Если ты тоже любишь игры не только играть, но и разбирать их на детали — давай обмениваться идеями!</p>
+                <a class="cta" href="#">
+                    <i class="fas fa-comment-dots"></i> Давай придумаем крутую игру вместе!
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Сайт-портфолио Никиты Кота | Создано с помощью HTML и CSS <i class="fas fa-heart" style="color: #ff6b9d;"></i></p>
+        <p style="font-size: 0.9em; margin-top: 10px;">© 2023 | Иконки: Font Awesome | Цвета вдохновлены игровыми вселенными</p>
+    </footer>
+
+    <script>
+        // Простая анимация для кнопки CTA
+        const ctaButton = document.querySelector('.cta');
+        ctaButton.addEventListener('click', function() {
+            alert('Привет! Это пока демо-версия. Скоро здесь будет настоящая форма для связи! Пока что можно просто представить, какую игру мы создадим :)');
+        });
+
+        // Добавляем эффект мигания для заголовка
+        const title = document.querySelector('h1');
+        setInterval(() => {
+            title.style.textShadow = `0 0 15px ${Math.random() > 0.5 ? '#00eeff' : '#ff6b9d'}`;
+        }, 1000);
+    </script>
+</body>
+</html>
